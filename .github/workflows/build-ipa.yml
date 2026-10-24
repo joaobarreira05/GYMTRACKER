@@ -1,0 +1,33 @@
+name: Build IPA
+
+# Builds an unsigned GymTracker.ipa so it can be signed and installed with Sideloadly (no local Xcode needed).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -version
+          xcodebuild -project GymTracker.xcodeproj -target GymTracker \
+            -configuration Release -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$PWD/build/out" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/out/GymTracker.app Payload/
+          zip -qry GymTracker.ipa Payload
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: GymTracker.ipa
+          archive: false

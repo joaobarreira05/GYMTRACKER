@@ -237,7 +237,7 @@ public final class CertificateExpirationManager: NSObject, ObservableObject, UNU
                         let content = UNMutableNotificationContent()
                         content.title = "⚠️ Certificado do GymTracker Expira em 24 Horas"
                         content.subtitle = "Expira amanhã às \(expString)"
-                        content.body = "Conecta o teu iPhone ao Mac e clica em Run no Xcode (Cmd+R) para renovar por mais 7 dias. Os teus treinos continuam salvos!"
+                        content.body = "Liga o iPhone ao Mac e reinstala o GymTracker.ipa com o Sideloadly (mesmo Apple ID) para renovar por mais 7 dias. Os teus treinos continuam salvos!"
                         content.sound = .default
                         
                         let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: target24h)
@@ -256,7 +256,7 @@ public final class CertificateExpirationManager: NSObject, ObservableObject, UNU
                         let content = UNMutableNotificationContent()
                         content.title = "🚨 Último Aviso: Certificado a Expirar em 4 Horas!"
                         content.subtitle = "Expira hoje às \(expString)"
-                        content.body = "O GymTracker vai expirar em breve. Liga o iPhone ao Mac e clica em Run no Xcode (Cmd+R) para renovar antes do próximo treino!"
+                        content.body = "O GymTracker vai expirar em breve. Liga o iPhone ao Mac e reinstala com o Sideloadly para renovar antes do próximo treino!"
                         content.sound = .default
                         
                         let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: target4h)

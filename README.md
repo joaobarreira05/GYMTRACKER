@@ -114,10 +114,16 @@ GymTracker/
 
 ### Requisitos:
 - Mac com **macOS Sonoma / Sequoia / Tahoe**
-- **Xcode 15+ ou 16+** (gratuito na Mac App Store)
+- **[Sideloadly](https://sideloadly.io)** (sem Xcode) **ou** **Xcode 15+** (gratuito na Mac App Store)
 - iPhone com **iOS 17.0+**
 
-### Passo a Passo de Instalação:
+### Opção A — Sem Xcode (GitHub Actions + Sideloadly)
+1. Cada push para `main` compila a app na cloud (workflow **Build IPA**). Também podes correr à mão em **Actions → Build IPA → Run workflow**.
+2. Abre o último build em **Actions → Build IPA** e descarrega o **`GymTracker.ipa`**.
+3. Liga o iPhone ao Mac, abre o **Sideloadly**, arrasta o `.ipa` e entra com o teu **Apple ID** (o mesmo de sempre).
+4. Confirma que o **Bundle ID** é `com.joaobarreira.GymTracker` e carrega em **Start**.
+
+### Opção B — Com Xcode:
 1. Clona este repositório:
    ```bash
    git clone git@github.com:joaobarreira05/GYMTRACKER.git
@@ -142,14 +148,15 @@ GymTracker/
 > A Apple impõe que aplicações instaladas com uma conta Apple ID gratuita sejam renovadas a cada **7 dias**. A app avisa-te por notificação **24 horas antes** de expirar.
 
 Quando a app expirar ou quando receberes a notificação:
-1. Liga o iPhone ao Mac com o cabo.
-2. Abre o projeto no Xcode (`GymTracker.xcodeproj`).
-3. Confirma que o teu iPhone está selecionado no topo.
-4. Prime **`Cmd + R`** (Run).
-5. O Xcode renova a assinatura por mais 7 dias.
+1. Liga o iPhone ao Mac.
+2. Abre o **Sideloadly** e arrasta o `GymTracker.ipa` mais recente.
+3. Usa o **mesmo Apple ID** e o Bundle ID `com.joaobarreira.GymTracker`, e carrega em **Start**.
+4. A assinatura fica renovada por mais 7 dias.
+
+Com Xcode: abre `GymTracker.xcodeproj`, seleciona o iPhone e prime **`Cmd + R`**.
 
 > [!IMPORTANT]
-> **Nunca apagues a app do iPhone para renovar!** Ao compilar pelo Xcode, todos os teus treinos, séries e recordes anteriores continuam 100% salvos.
+> **Nunca apagues a app do iPhone para renovar!** Reinstalar com o mesmo Apple ID e o mesmo Bundle ID atualiza a app e mantém 100% dos teus treinos, séries e recordes.
 
 ---
 

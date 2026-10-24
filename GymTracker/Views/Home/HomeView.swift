@@ -60,7 +60,7 @@ public struct HomeView: View {
                                 Text(certManager.isExpired ? "Certificado Expirado" : "Certificado a Expirar (\(certManager.remainingFormatted))")
                                     .font(.system(.subheadline, design: .rounded, weight: .bold))
                                     .foregroundStyle(certManager.isExpired ? .red : .orange)
-                                Text("Conecta o iPhone ao Mac e prime Cmd+R no Xcode para renovar sem perder dados.")
+                                Text("Liga o iPhone ao Mac e reinstala com o Sideloadly para renovar sem perder dados.")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }

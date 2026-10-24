@@ -279,9 +279,9 @@ public struct RenewalGuideSheet: View {
                     
                     VStack(alignment: .leading, spacing: 14) {
                         RenewalStepRow(number: "1", title: "Ligar o iPhone ao Mac", detail: "Conecta o teu iPhone ao Mac usando o cabo USB (ou Wi-Fi).")
-                        RenewalStepRow(number: "2", title: "Abrir o Xcode", detail: "Abre a pasta do projeto no Mac e clica em GymTracker.xcodeproj.")
-                        RenewalStepRow(number: "3", title: "Selecionar o iPhone", detail: "No seletor de destinos no topo do Xcode, certifica-te de que o teu iPhone físico está selecionado.")
-                        RenewalStepRow(number: "4", title: "Premir Cmd + R (Run)", detail: "Clica no botão Play ▶️ ou prime Cmd+R. O Xcode gera um novo certificado de 7 dias.")
+                        RenewalStepRow(number: "2", title: "Abrir o Sideloadly", detail: "Arrasta para o Sideloadly o GymTracker.ipa mais recente (GitHub → Actions → Build IPA).")
+                        RenewalStepRow(number: "3", title: "Usar o mesmo Apple ID", detail: "Entra com o Apple ID de sempre e confirma que o Bundle ID é com.joaobarreira.GymTracker.")
+                        RenewalStepRow(number: "4", title: "Carregar em Start", detail: "O Sideloadly reinstala a app por cima e gera um novo certificado de 7 dias.")
                         RenewalStepRow(number: "5", title: "Tudo Pronto!", detail: "A app abre no iPhone renovada por mais 7 dias. Os teus treinos e pesos continuam intactos!")
                     }
                     .padding(16)
@@ -292,7 +292,7 @@ public struct RenewalGuideSheet: View {
                         Image(systemName: "checkmark.shield.fill")
                             .font(.title2)
                             .foregroundStyle(.green)
-                        Text("Não apagues a aplicação do iPhone! A compilação pelo Xcode atualiza a app sem tocar nos teus dados locais.")
+                        Text("Não apagues a aplicação do iPhone! Reinstalar com o mesmo Apple ID e Bundle ID atualiza a app sem tocar nos teus dados locais.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
