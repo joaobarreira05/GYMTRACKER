@@ -306,6 +306,36 @@ public final class GymStore: ObservableObject {
         HapticFeedback.success()
     }
     
+    /// Append a proposed session without replacing anything already logged today.
+    func appendHandballSession(_ session: HandballSession) {
+        var current = activeWorkout ?? Workout(name: session.name, date: Date(), exercises: [])
+        if current.exercises.isEmpty { current.name = session.name }
+        for movement in session.movements {
+            let exercise: Exercise
+            if let existing = exercises.first(where: {
+                $0.name.caseInsensitiveCompare(movement.name) == .orderedSame
+            }) {
+                exercise = existing
+            } else {
+                exercise = Exercise(name: movement.name, muscleGroup: movement.group)
+                exercises.append(exercise)
+            }
+            current.exercises.append(WorkoutExercise(
+                exerciseId: exercise.id,
+                exerciseName: exercise.name,
+                muscleGroup: exercise.muscleGroup,
+                orderIndex: current.exercises.count,
+                sets: (1...movement.sets).map { WorkoutSet(setNumber: $0) },
+                notes: movement.guidance
+            ))
+        }
+        dataManager.saveExercises(exercises)
+        activeWorkout = current
+        persistToday()
+        selectedTab = 1
+        HapticFeedback.success()
+    }
+
     // MARK: - Historical Editing
     public func updateHistoricalWorkout(_ updated: Workout) {
         if let idx = workouts.firstIndex(where: { $0.id == updated.id }) {

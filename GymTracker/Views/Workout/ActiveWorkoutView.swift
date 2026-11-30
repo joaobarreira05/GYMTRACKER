@@ -98,6 +98,18 @@ public struct ActiveWorkoutView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
                         
+                        NavigationLink {
+                            HandballPlanView()
+                        } label: {
+                            Label("Regresso ao andebol · Plano e mobilidade", systemImage: "figure.handball")
+                                .font(.subheadline.bold())
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(16)
+                                .background(Color.accentColor.opacity(0.10))
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .padding(.horizontal, 16)
+
                         // Exercises List
                         if workout.exercises.isEmpty {
                             VStack(spacing: 16) {
