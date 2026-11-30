@@ -31,3 +31,10 @@ jobs:
         with:
           path: GymTracker.ipa
           archive: false
+
+      - name: Upload ZIP for public download
+        uses: actions/upload-artifact@v7
+        with:
+          name: GymTracker-Sideloadly
+          path: GymTracker.ipa
+          archive: true
