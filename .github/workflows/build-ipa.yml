@@ -12,6 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Test JSON import and recovery
+        run: |
+          swiftc GymTracker/Models/*.swift GymTracker/Persistence/SeedData.swift \
+            GymTracker/Persistence/DataManager.swift tests/WorkoutImportTests.swift \
+            -o /tmp/gym-import-tests
+          /tmp/gym-import-tests
+
       - name: Build (unsigned)
         run: |
           xcodebuild -version

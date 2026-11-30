@@ -27,7 +27,10 @@ public final class GymStore: ObservableObject {
         
         // Find or create today's workout sheet
         let calendar = Calendar.current
-        if let existingToday = workouts.first(where: { calendar.isDateInToday($0.date) }) {
+        if let savedActive = dataManager.loadActiveWorkout(), calendar.isDateInToday(savedActive.date),
+           let stored = workouts.first(where: { $0.id == savedActive.id }) {
+            self.activeWorkout = stored
+        } else if let existingToday = workouts.first(where: { calendar.isDateInToday($0.date) }) {
             self.activeWorkout = existingToday
         } else if let savedActive = dataManager.loadActiveWorkout(), calendar.isDateInToday(savedActive.date) {
             self.activeWorkout = savedActive
@@ -417,6 +420,32 @@ public final class GymStore: ObservableObject {
         dataManager.saveSettings(newSettings)
     }
     
+    func importData(_ data: Data) throws -> String {
+        let payload = try WorkoutImporter.decode(data)
+        var existing = workouts
+        // Include today's unsaved sheet when it contains actual work.
+        if let active = activeWorkout, !active.exercises.isEmpty {
+            if let index = existing.firstIndex(where: { $0.id == active.id }) {
+                existing[index] = active
+            } else {
+                existing.append(active)
+            }
+        }
+        let result = try WorkoutImporter.merge(payload, exercises: exercises, workouts: existing)
+        let nextActive: Workout?
+        if let active = activeWorkout, !active.exercises.isEmpty {
+            nextActive = active
+        } else {
+            nextActive = result.workouts.first(where: { Calendar.current.isDateInToday($0.date) }) ?? activeWorkout
+        }
+        try dataManager.saveImportedData(result, activeWorkout: nextActive, source: data)
+        exercises = result.exercises
+        workouts = result.workouts
+        activeWorkout = nextActive
+        HapticFeedback.success()
+        return "Importados \(result.addedWorkouts) treinos e \(result.addedExercises) exercícios novos. \(result.retainedWorkouts) treinos já existentes foram mantidos sem alterações. Foi guardada uma cópia de segurança local."
+    }
+
     public func exportData() -> URL? {
         dataManager.exportDataAsJSON(workouts: workouts, exercises: exercises)
     }

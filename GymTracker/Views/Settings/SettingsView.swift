@@ -1,9 +1,17 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 public struct SettingsView: View {
     @ObservedObject var gymStore = GymStore.shared
     @ObservedObject var certManager = CertificateExpirationManager.shared
     
+    @State private var isShowingImporter = false
+    @State private var pendingImportData: Data?
+    @State private var importPreview = ""
+    @State private var isConfirmingImport = false
+    @State private var importMessage = ""
+    @State private var isShowingImportMessage = false
+
     @State private var exportURL: URL? = nil
     @State private var isShowingShareSheet: Bool = false
     @State private var isShowingRenewalGuide: Bool = false
@@ -231,6 +239,17 @@ public struct SettingsView: View {
                 }
             }
             
+            Section("Importar da outra app") {
+                Button {
+                    isShowingImporter = true
+                } label: {
+                    Label("Importar histórico (JSON)", systemImage: "square.and.arrow.down")
+                }
+                Text("Escolhe a exportação da app antiga na app Ficheiros. Junta os treinos ao histórico atual e guarda uma cópia de segurança local. Treinos com o mesmo identificador não são substituídos. Os modelos de treino e as definições atuais são mantidos.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             // MARK: - Privacy & Offline Info
             Section {
                 VStack(alignment: .leading, spacing: 6) {
@@ -249,6 +268,39 @@ public struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .fileImporter(isPresented: $isShowingImporter, allowedContentTypes: [.json]) { result in
+            do {
+                let url = try result.get()
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                let data = try Data(contentsOf: url)
+                let payload = try WorkoutImporter.decode(data)
+                pendingImportData = data
+                importPreview = "O ficheiro contém \(payload.workouts.count) treinos e \(payload.exercises.count) exercícios. Os registos atuais serão mantidos. Se já existir um treino com o mesmo identificador, prevalece a versão atual."
+                isConfirmingImport = true
+            } catch {
+                pendingImportData = nil
+                importMessage = error.localizedDescription
+                isShowingImportMessage = true
+            }
+        }
+        .alert("Importar histórico?", isPresented: $isConfirmingImport) {
+            Button("Importar") {
+                guard let data = pendingImportData else { return }
+                do { importMessage = try gymStore.importData(data) }
+                catch { importMessage = error.localizedDescription }
+                pendingImportData = nil
+                isShowingImportMessage = true
+            }
+            Button("Cancelar", role: .cancel) { pendingImportData = nil }
+        } message: {
+            Text(importPreview)
+        }
+        .alert("Importação", isPresented: $isShowingImportMessage) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(importMessage)
+        }
         .sheet(isPresented: $isShowingShareSheet) {
             if let url = exportURL {
                 ShareSheet(activityItems: [url])

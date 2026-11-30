@@ -60,6 +60,14 @@ Uma aplicação **iOS nativa exclusivamente para iPhone**, construída em **Swif
 - Pesquisa instantânea por texto (ex: `press` -> Dumbbell Bench Press, Machine Chest Press, etc.).
 - Suporte para criar, editar e apagar **exercícios personalizados**.
 
+### Importar histórico de outra instalação
+- Em **Settings → Importar histórico (JSON)**, escolhe na app Ficheiros a exportação da instalação antiga.
+- A app mostra as quantidades antes de importar e acrescenta os treinos sem substituir os existentes. Para identificadores de treino repetidos, mantém a versão local.
+- Exercícios equivalentes por nome e grupo muscular são ligados ao catálogo atual para manter o histórico nos gráficos, mesmo entre instalações com identificadores diferentes.
+- Pesos, repetições, datas e notas dos treinos importados são preservados. Definições e modelos atuais não são alterados; a exportação antiga não os inclui.
+- Antes da importação, a app guarda os ficheiros atuais e o JSON de origem em `Application Support/GymTracker/ImportBackups`. Uma gravação interrompida recupera a partir de uma cópia atómica da importação.
+- Mantém a app antiga e o JSON até confirmares o histórico na nova instalação. A importação decorre inteiramente no iPhone.
+
 ### 🛡️ Privacidade e Funcionamento 100% Offline
 - **Sem backend, sem APIs externas, sem autenticação, sem cloud, sem telemetria**.
 - Todos os dados pertencem exclusivamente ao dispositivo (`Application Support Directory`).
